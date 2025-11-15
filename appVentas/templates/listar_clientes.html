@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block  content %}
+
+{% if user.username == 'adminFer' %}
+
+usuario:{{user.username}}
+    <h1>LISTADO DE CLIENTES</h1>
+
+    <ul>
+        {% for cliente in clientes  %}
+            <li>{{cliente.id_cliente}}-{{cliente.nombre}}-{{cliente.email}}</li>
+                <a href="{% url 'eliminar_cliente' cliente.id_cliente %}">Eliminar</a>
+                <a href="{% url 'actualizar_cliente' cliente.id_cliente %}">Modificar</a>
+            </li>
+        {% endfor %}
+    </ul>
+    <p><a href="{% url 'crear_cliente'%}">Nuevo cliente</p>
+
+{% else %}
+<h2>ud no tiene permiso para app ventas!!!</h2>
+
+{% endif %}
+
+{% endblock %}

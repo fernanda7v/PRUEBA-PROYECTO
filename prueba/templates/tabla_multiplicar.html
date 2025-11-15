@@ -1,0 +1,11 @@
+{%extends 'base.html'%}
+{%block content%}
+<h2>Tabla de multiplicar del {{num}} </h2>
+<table border="1">
+    
+    {% for  res in lista  %}
+        <tr><td> {{res}}<br></td></tr>
+    {% endfor %}
+</table>
+
+{%endblock%}

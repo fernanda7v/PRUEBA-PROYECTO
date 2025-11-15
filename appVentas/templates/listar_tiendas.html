@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h1>Listado de Tiendas</h1>
+<table class="table table-striped">
+    <thead >
+        <tr>
+            <th >ID</th>
+            <th >Nombre</th>
+            <th >Dirección</th>
+            
+        </tr>
+    </thead>
+    <tbody>
+        {% for tienda in tiendas %}
+        <tr >
+            <td>{{ tienda.id_tienda }}</td>
+            <td>{{ tienda.nombre }}</td>
+            <td>{{ tienda.direccion }}</td>
+            
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}
